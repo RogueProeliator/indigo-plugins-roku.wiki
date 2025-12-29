@@ -1,7 +1,7 @@
 # Introduction
 This Indigo 2022.2+ plugin allows Indigo to act as a remote control for a network-connected Roku streaming player. All commands/buttons found on the standard remote can be sent to the Roku as well as several additional commands found on the mobile applications.
 
-Note that the protocol exposed by the Roku devices, and utilized by this plugin, does not allow for state information about the Roku to be obtained (such as what current application/channel is active or what screen the Roku is currently showing).
+Note that the protocol exposed by the Roku devices, and utilized by this plugin, does not allow for detailed state information about the Roku to be obtained (such as what current application/channel is active or what screen the Roku is currently showing). However, the plugin can detect if the device is reachable/powered on.
 
 _**Latest Versions for Previous Indigo Releases**_  
 [Plugin Indigo 7.3 through 2022.1](https://github.com/RogueProeliator/indigo-plugins-roku/releases/tag/v2.4.8)<br>
@@ -26,9 +26,21 @@ When creating (or editing a device), in the Device Settings you will need to sel
 
 # Available Actions
 ### Send Button Press
-This action will send a network command that is equivalent to pressing the button on the remote (some buttons included are not found on the physical remote, but usually included in the mobile apps).
+This action will send a network command that is equivalent to pressing the button on the remote (some buttons included are not found on the physical remote, but usually included in the mobile apps). Available buttons include:
 
-Roku TV devices may also support the Turn On and Turn Off commands via network.
+**Standard Remote Buttons:**
+- Navigation: Up, Down, Left, Right, Select, Back, Home
+- Playback: Play, Forward (Fwd), Reverse (Rev), Instant Replay
+- Text Entry: Enter, Backspace
+- Other: Info, Search, A, B, Find Remote, Sleep Timer
+
+**Roku TV Specific Buttons:**
+- Power: Power On, Power Off, Power Toggle
+- Volume: Volume Up, Volume Down, Volume Mute Toggle
+- Channels: Channel Up, Channel Down
+- Inputs: Input - Tuner, Input - AV1, Input - HDMI 1/2/3/4
+
+You can also specify how many times to send the button press for repeated commands.
 
 ### Send Keyboard Text
 This action will send text to the Roku as if it had been typed in via the onscreen keyboard or the mobile application's keyboard. Only alphanumerics and a handful of punctuation are currently supported.
@@ -36,7 +48,7 @@ This action will send text to the Roku as if it had been typed in via the onscre
 ### Launch Channel/Application
 This action will launch a particular channel on your Roku. Note that the list of available channels is loaded from your Roku device itself, so adding a new channel from the channel store will automatically add it to the list of channels from which you may choose in the action configuration dialog.
 
-### Tun to Station
+### Tune to Station
 For Roku TV based devices, this allows tuning the built-in tuner to a specific station; note that digital channels may require the sub-channel specification such as 1.1.
 
 ### Download Channel Icons
